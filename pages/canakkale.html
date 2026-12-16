@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Çanakkale 1915 | Destanlar Diyarı</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = { theme: { extend: {
+      fontFamily: { display: ['Rubik', 'sans-serif'], body: ['Nunito', 'sans-serif'] },
+      colors: { gece: '#0b0d1a', altin: '#fbbf24', ates: '#ff6b35' } } } };
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Rubik:wght@500;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/style.css" />
+  <style>
+    .zaman { list-style: none; margin: 1.5rem auto; padding: 0; max-width: 44rem; display: grid; gap: .7rem; }
+    .zaman details { border-radius: 1rem; background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.12); padding: .8rem 1rem; }
+    .zaman details[open] { border-color: var(--altin); }
+    .zaman summary { cursor: pointer; font-family: 'Rubik', sans-serif; font-weight: 700; line-height: 1.4; }
+    .zaman time { color: var(--altin); display: block; font-size: .8rem; }
+    .oyun-govde .zaman p { margin-top: .6rem; color: #cbd5e1; line-height: 1.6; }
+    .dugmeler { display: flex; flex-wrap: wrap; gap: .7rem; justify-content: center; }
+    .oyun-govde .oyun-alt { margin: .4rem auto 1rem; }
+  </style>
+</head>
+<body class="oyun-govde bg-gece text-slate-200 font-body antialiased min-h-screen">
+  <header class="oyun-ust"><div class="oyun-ust-ic">
+    <a href="../index.html" class="oyun-logo">🐺 Destanlar Diyarı</a>
+    <span class="xp-rozet">⭐ <b id="xpSayac">0</b> XP</span>
+  </div></header>
+
+  <main class="oyun-sayfa">
+    <h1 class="oyun-baslik">⚓ Çanakkale 1915</h1>
+    <p class="oyun-alt">Önemli olayları sırayla keşfet: başlıklara dokun, ne olduğunu oku. Sonra hikayede yerini al.</p>
+    <div class="dugmeler">
+      <a class="btn-ates" href="hikaye.html?id=canakkale">📖 Hikayeyi Oyna</a>
+      <a class="btn-cerceve" href="nusret.html">🌙 Nusret'in Gecesi</a>
+      <a class="btn-cerceve" href="destan-avi.html">🎯 Bilgini Sına</a>
+    </div>
+
+    <ol class="zaman">
+      <li><details><summary><time>3 Kasım 1914</time>🚢 Boğaz girişine ilk top ateşi</summary><p>İngiliz ve Fransız gemileri Çanakkale Boğazı'nın girişindeki tabyaları bombaladı.</p></details></li>
+      <li><details><summary><time>19 Şubat 1915</time>💣 Büyük deniz saldırıları başlıyor</summary><p>Müttefik donanması Boğaz'ı geçip İstanbul'a ulaşmak için giriş tabyalarına saldırdı.</p></details></li>
+      <li><details><summary><time>7–8 Mart 1915</time>🌙 Nusret mayın döküyor</summary><p>Nusret mayın gemisi Erenköy Koyu'na gece gizlice 26 mayın döktü.</p></details></li>
+      <li><details><summary><time>18 Mart 1915</time>⚓ Deniz Zaferi</summary><p>Bouvet, Irresistible ve Ocean zırhlıları battı. Donanma Boğaz'ı geçemedi. Bu gün her yıl Çanakkale Deniz Zaferi ve Şehitleri Anma Günü olarak anılır.</p></details></li>
+      <li><details><summary><time>25 Nisan 1915</time>🌅 Kara çıkarmaları</summary><p>Müttefik askerleri Seddülbahir ve Arıburnu kıyılarına çıktı. Yarbay Mustafa Kemal komutasındaki birlikler, başta 57. Alay, Arıburnu'ndan ilerleyişi durdurdu.</p></details></li>
+      <li><details><summary><time>6–10 Ağustos 1915</time>⛰️ Anafartalar ve Conkbayırı</summary><p>Yeni bir çıkarma yapıldı. Anafartalar Grubu'nun başına geçen Albay Mustafa Kemal, 9 Ağustos'ta Anafartalar'da, 10 Ağustos'ta Conkbayırı'nda taarruzu yönetti.</p></details></li>
+      <li><details><summary><time>19–20 Aralık 1915</time>🌫️ İlk tahliye</summary><p>Müttefikler Arıburnu ve Anafartalar bölgelerinden sessizce çekildi.</p></details></li>
+      <li><details><summary><time>8–9 Ocak 1916</time>🕊️ Savaş sona eriyor</summary><p>Seddülbahir de boşaltıldı. Gelibolu Yarımadası'ndaki kara savaşı bitti. İki taraf da çok büyük kayıplar verdi.</p></details></li>
+    </ol>
+  </main>
+  <script src="../js/games/ortak.js"></script>
+  <script>DD.xpGoster();</script>
+</body>
+</html>
