@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gemiler Karadan | Destanlar Diyarı</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = { theme: { extend: {
+      fontFamily: { display: ['Rubik', 'sans-serif'], body: ['Nunito', 'sans-serif'] },
+      colors: { gece: '#0b0d1a', altin: '#fbbf24', ates: '#ff6b35' } } } };
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Rubik:wght@500;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/style.css" />
+  <style>
+    .oyun-govde .oyun-alt { margin: .4rem auto 1rem; }
+    #tahta { display: grid; grid-template-columns: repeat(var(--sutun), minmax(0, 1fr)); gap: .35rem; max-width: 30rem; margin: .6rem auto; }
+    .kare { aspect-ratio: 1; border-radius: .7rem; cursor: pointer; font-size: clamp(1.2rem, 6vw, 2rem); padding: 0; border: 2px solid transparent; background: #3f6b45; touch-action: manipulation; }
+    .k-T { background: #7a6a45; } .k-K, .k-E { background: #3b3d52; } .k-H, .k-S { background: #1d5c8f; }
+    .kare.yol { background: #a9743f; border-color: #fbbf24; }
+    .kare.aday { border: 2px dashed #fde68a; filter: brightness(1.25); }
+    #bolumAdi { text-align: center; font-family: 'Rubik', sans-serif; font-weight: 800; color: var(--altin); }
+    .orta { text-align: center; }
+    #mesaj { text-align: center; min-height: 3em; color: #cbd5e1; margin: .5rem auto; max-width: 32rem; }
+    #sonuc { display: grid; gap: .6rem; justify-items: center; text-align: center; margin-top: .5rem; }
+  </style>
+</head>
+<body class="oyun-govde bg-gece text-slate-200 font-body antialiased min-h-screen">
+  <header class="oyun-ust"><div class="oyun-ust-ic">
+    <a href="../index.html" class="oyun-logo">🐺 Destanlar Diyarı</a>
+    <div style="display:flex;gap:.7rem;align-items:center">
+      <a href="oyunlar.html" class="xp-rozet">🎮 Oyunlar</a>
+      <span class="xp-rozet">⭐ <b id="xpSayac">0</b> XP</span>
+    </div>
+  </div></header>
+
+  <main class="oyun-sayfa">
+    <h1 class="oyun-baslik">⛵ Gemiler Karadan</h1>
+    <p class="oyun-alt">1453: Haliç zincirle kapalı. Gemiyi tepelerin üzerinden geçirecek kızak yolunu sen döşe!</p>
+
+    <div class="oyun-hud">
+      <div class="hud-oge"><small>Bölüm</small><b id="hudBolum">1/3</b></div>
+      <div class="hud-oge"><small>Kalas</small><b id="hudKalas">0</b></div>
+      <div class="hud-oge"><small>Yağ</small><b id="hudYag">0/1</b></div>
+    </div>
+
+    <p id="bolumAdi"></p>
+    <div id="tahta"></div>
+    <p id="mesaj" role="status"></p>
+    <div id="sonuc" class="hikaye-kutu gizli"></div>
+    <div class="orta"><button type="button" class="btn-cerceve" id="bastanBtn">↺ Yolu Sil</button></div>
+    <p class="oyun-ipucu">Düzlük 1 kalas, ⛰️ tepe 2 kalas ister. 🪨 kaya ve 🏠 evlerden geçilmez. Bu bir bulmacadır; harita gerçek yolu göstermez.</p>
+  </main>
+
+  <script src="../js/games/ortak.js"></script>
+  <script src="../js/games/gemiler-mantik.js"></script>
+  <script src="../js/games/gemiler.js"></script>
+</body>
+</html>

@@ -30,7 +30,7 @@
   </div></header>
   <main class="oyun-sayfa">
     <h1 class="oyun-baslik">🎮 Oyunlar ve Testler</h1>
-    <p class="oyun-alt">Üç oyun, üç farklı yetenek: refleks, strateji ve bilgi. Her oyunun bir sonu var: kazan, rozet topla!</p>
+    <p class="oyun-alt">Beş oyun: refleks, strateji, bilgi, bulmaca ve dikkat. Her oyunun bir sonu var: kazan, rozet topla!</p>
     <div class="oyun-liste">
       <a class="merkez-kart" href="okcu.html" style="--renk:#ff6b35">
         <div class="ikon">🏹</div><h2>Mete Han'ın Okçuları</h2>
@@ -47,6 +47,16 @@
         <p>10 soruluk bilgi yarışması. Doğru bil, Destan Ağacı'na koş; yanlışta gölge yetişir!</p>
         <div class="durum" id="durumAvi"></div><span class="git">Oyna →</span>
       </a>
+      <a class="merkez-kart" href="gemiler.html" style="--renk:#34d399">
+        <div class="ikon">⛵</div><h2>Gemiler Karadan</h2>
+        <p>1453'te gemileri Haliç'e indir! Kızak yolunu döşe, yağları topla. 3 bulmaca bölümü.</p>
+        <div class="durum" id="durumGemiler"></div><span class="git">Oyna →</span>
+      </a>
+      <a class="merkez-kart" href="nusret.html" style="--renk:#a78bfa">
+        <div class="ikon">🌙</div><h2>Nusret'in Gecesi</h2>
+        <p>Projektörlere yakalanmadan mayınları bırak ve geri dön. 3 gece görevi.</p>
+        <div class="durum" id="durumNusret"></div><span class="git">Oyna →</span>
+      </a>
     </div>
     <p class="oyun-alt" style="margin-top:2rem"><a href="studyo.html" class="btn-cerceve">🛡️ Kahramanını Tasarla</a> <a href="../index.html" class="btn-cerceve">🏠 Ana Sayfa</a></p>
   </main>
@@ -59,6 +69,10 @@
     document.getElementById('durumOkcu').textContent = rk ? '🏅 Rekor: ' + rk + (rr ? ' · ' + rutbeAd[rr] : '') : 'Henüz oynanmadı';
     const ms = DD.oku('dd_oyun_son_malazgirt', []);
     document.getElementById('durumMalazgirt').textContent = ms.length ? '🌙 ' + ms.length + '/5 son bulundu' : 'Henüz oynanmadı';
+    const gm = Object.values(DD.oku('dd_gemiler', {}));
+    document.getElementById('durumGemiler').textContent = gm.length ? '⭐ ' + gm.reduce((t, y) => t + y, 0) + '/9 yıldız' : 'Henüz oynanmadı';
+    const nu = Object.values(DD.oku('dd_nusret', {}));
+    document.getElementById('durumNusret').textContent = nu.length ? '⭐ ' + nu.reduce((t, y) => t + y, 0) + '/9 yıldız' : 'Henüz oynanmadı';
     const ra = DD.oku('dd_rekor_destan-avi', 0);
     document.getElementById('durumAvi').textContent = ra ? '🏅 Rekor: ' + ra + ' puan' : 'Henüz oynanmadı';
   </script>

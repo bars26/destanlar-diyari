@@ -23,6 +23,8 @@
     #sureBar { height: 100%; width: 100%; border-radius: 999px; }
     .sec-liste { display: grid; gap: .55rem; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); }
     .secenek b { color: var(--altin); margin-right: .3rem; }
+    .oyun-kutu:has(#oyunPanel:not(.gizli)) { min-height: 27rem; }
+    .secenek.secili { border-color: var(--altin); background: rgba(251,191,36,.16); }
     .secenek.dogru { border-color: #22c55e !important; background: rgba(34,197,94,.18) !important; }
     .secenek.yanlis { border-color: #ef4444 !important; background: rgba(239,68,68,.18) !important; }
     .secenek.elendi { opacity: .3; text-decoration: line-through; }

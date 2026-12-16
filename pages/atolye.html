@@ -3,22 +3,86 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Yakında | Destanlar Diyarı</title>
+  <title>Atölye | Destanlar Diyarı</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = { theme: { extend: {
       fontFamily: { display: ['Rubik', 'sans-serif'], body: ['Nunito', 'sans-serif'] },
       colors: { gece: '#0b0d1a', altin: '#fbbf24', ates: '#ff6b35' } } } };
   </script>
-  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700&family=Rubik:wght@700;800&display=swap" rel="stylesheet" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Rubik:wght@500;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../css/style.css" />
+  <style>
+    .sekmeler, .araclar, .satir { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; justify-content: center; }
+    .sekmeler { margin-bottom: 1rem; }
+    .dugme { font: inherit; cursor: pointer; padding: .4rem .9rem; border-radius: 999px; color: #e2e8f0; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.15); }
+    .dugme[aria-pressed="true"] { border-color: var(--altin); background: rgba(251,191,36,.16); color: var(--altin); font-weight: 800; }
+    .renk { width: 2rem; height: 2rem; border-radius: 50%; cursor: pointer; border: 3px solid transparent; outline: 1px solid rgba(255,255,255,.3); }
+    .renk[aria-pressed="true"] { border-color: #fff; transform: scale(1.15); box-shadow: 0 0 0 2px var(--altin); }
+    .tahta { display: grid; gap: .8rem; max-width: 800px; margin: 0 auto; }
+    #tuval { width: 100%; height: auto; aspect-ratio: 4 / 3; display: block; background: #fffdf6; border-radius: 1rem; touch-action: none; cursor: crosshair; }
+    .alan { width: 100%; box-sizing: border-box; padding: .6rem .9rem; border-radius: .8rem; background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.2); color: #fff; font: inherit; }
+    textarea.alan { min-height: 12rem; resize: vertical; line-height: 1.55; }
+    .durum { text-align: center; color: #94a3b8; font-size: .9rem; min-height: 1.4em; }
+    .eserler { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr)); margin-top: .8rem; }
+    .eser { border-radius: 1rem; overflow: hidden; background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.12); display: flex; flex-direction: column; }
+    .eser img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; background: #fffdf6; }
+    .eser .ic { padding: .7rem .9rem; display: grid; gap: .5rem; }
+    .eser p { color: #cbd5e1; font-size: .9rem; line-height: 1.5; white-space: pre-wrap; overflow-wrap: anywhere; max-height: 9rem; overflow-y: auto; }
+    .eser b { font-family: 'Rubik', sans-serif; overflow-wrap: anywhere; }
+    .oyun-govde .oyun-alt { margin: .4rem auto 1rem; }
+    .gizlilik { font-size: .8rem; color: #94a3b8; text-align: center; margin-top: 1.5rem; }
+  </style>
 </head>
-<body class="bg-gece text-slate-200 font-body min-h-screen flex items-center justify-center px-5 text-center">
-  <div>
-    <div class="text-8xl float">🛠️</div>
-    <h1 class="mt-4 font-display font-extrabold text-3xl">Bu bölüm yapım aşamasında</h1>
-    <p class="mt-3 text-slate-400">Demirciler hâlâ çalışıyor, çok yakında burada olacak!</p>
-    <a href="../index.html" class="btn-ates mt-8 inline-block">🏠 Ana Sayfaya Dön</a>
-  </div>
+<body class="oyun-govde bg-gece text-slate-200 font-body antialiased min-h-screen">
+  <header class="oyun-ust"><div class="oyun-ust-ic">
+    <a href="../index.html" class="oyun-logo">🐺 Destanlar Diyarı</a>
+    <span class="xp-rozet">⭐ <b id="xpSayac">0</b> XP</span>
+  </div></header>
+
+  <main class="oyun-sayfa">
+    <h1 class="oyun-baslik">🎨 Atölye</h1>
+    <p class="oyun-alt">Destanını çiz ya da kendi mini hikayeni yaz.</p>
+
+    <div class="sekmeler">
+      <button type="button" class="dugme" id="sekmeCizim" aria-pressed="true">🖌️ Çizim</button>
+      <button type="button" class="dugme" id="sekmeHikaye" aria-pressed="false">✍️ Mini Hikaye</button>
+    </div>
+
+    <section id="cizimBolum" class="tahta">
+      <div class="satir" id="renkler"></div>
+      <div class="araclar" id="kalinliklar"></div>
+      <div class="araclar" id="damgalar"></div>
+      <canvas id="tuval" width="800" height="600" aria-label="Çizim tahtası"></canvas>
+      <input id="cizimAd" class="alan" maxlength="30" autocomplete="off" placeholder="Resminin adı" aria-label="Resminin adı" />
+      <div class="araclar">
+        <button type="button" class="btn-ates" id="cizimKaydet">💾 Kaydet</button>
+        <button type="button" class="dugme" id="geriAl">↶ Geri al</button>
+        <button type="button" class="dugme" id="temizle">🧽 Tahtayı temizle</button>
+        <button type="button" class="dugme" id="indir">🖼️ Resmi indir</button>
+      </div>
+    </section>
+
+    <section id="hikayeBolum" class="tahta gizli">
+      <input id="hikayeAd" class="alan" maxlength="40" autocomplete="off" placeholder="Hikayenin adı" aria-label="Hikayenin adı" />
+      <div class="araclar" id="fikirler"></div>
+      <textarea id="hikayeMetin" class="alan" maxlength="800" placeholder="Bir zamanlar bozkırda..." aria-label="Hikayen"></textarea>
+      <p class="durum" id="sayac">0 / 800</p>
+      <div class="araclar"><button type="button" class="btn-ates" id="hikayeKaydet">💾 Kaydet</button></div>
+    </section>
+
+    <p class="durum" id="durum" role="status"></p>
+
+    <h2 class="oyun-baslik" style="margin-top:1.5rem;font-size:1.4rem">📚 Eserlerim</h2>
+    <p class="durum" id="bos">Henüz eserin yok. İlkini kaydet!</p>
+    <div class="eserler" id="eserler"></div>
+
+    <p class="gizlilik">🔒 Eserlerin yalnızca bu cihazın tarayıcısında saklanır, hiçbir yere gönderilmez. Adını, okulunu ya da adresini yazma.</p>
+  </main>
+
+  <script src="../js/games/ortak.js"></script>
+  <script src="../js/atolye.js"></script>
 </body>
 </html>

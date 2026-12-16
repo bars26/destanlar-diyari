@@ -53,6 +53,9 @@
 
       <ul class="hidden md:flex items-center gap-7 font-semibold text-sm">
         <li><a href="#destanlar" class="hover:text-altin transition">Destanlar</a></li>
+        <li><a href="pages/harita.html" class="hover:text-altin transition">Harita</a></li>
+        <li><a href="pages/istanbul.html" class="hover:text-altin transition">Fetih</a></li>
+        <li><a href="pages/canakkale.html" class="hover:text-altin transition">Çanakkale</a></li>
         <li><a href="#oyunlar" class="hover:text-altin transition">Oyunlar</a></li>
         <li><a href="#studyo" class="hover:text-altin transition">Kahraman Stüdyosu</a></li>
         <li><a href="#atolye" class="hover:text-altin transition">Atölye</a></li>
@@ -70,6 +73,9 @@
     <!-- Mobil menü -->
     <div id="mobilMenu" class="hidden md:hidden px-5 pb-4 space-y-3 font-semibold">
       <a href="#destanlar" class="block">📜 Destanlar</a>
+      <a href="pages/harita.html" class="block">🗺️ Türk Boyları Haritası</a>
+      <a href="pages/istanbul.html" class="block">🏰 İstanbul'un Fethi</a>
+      <a href="pages/canakkale.html" class="block">⚓ Çanakkale 1915</a>
       <a href="#oyunlar" class="block">🎮 Oyunlar</a>
       <a href="#studyo" class="block">🛡️ Kahraman Stüdyosu</a>
       <a href="#atolye" class="block">🎨 Atölye</a>
@@ -79,7 +85,7 @@
   <main>
 
     <!-- ============ HERO ============ -->
-    <section class="relative min-h-screen flex items-center pt-24 pb-16 px-5">
+    <section class="relative min-h-screen flex items-center pt-24 pb-16 px-5 overflow-hidden">
       <div class="glow glow-mor"></div>
       <div class="glow glow-ates"></div>
 
@@ -103,9 +109,9 @@
           </div>
 
           <dl class="mt-12 grid grid-cols-3 gap-4 max-w-md text-center">
-            <div class="stat"><dt class="text-xs text-slate-400">Destan</dt><dd class="font-display text-2xl font-extrabold text-altin">5</dd></div>
-            <div class="stat"><dt class="text-xs text-slate-400">Mini Oyun</dt><dd class="font-display text-2xl font-extrabold text-gokmavi">3</dd></div>
-            <div class="stat"><dt class="text-xs text-slate-400">Rozet</dt><dd class="font-display text-2xl font-extrabold text-yesil">17</dd></div>
+            <div class="stat"><dt class="text-xs text-slate-400">Destan</dt><dd class="font-display text-2xl font-extrabold text-altin">8</dd></div>
+            <div class="stat"><dt class="text-xs text-slate-400">Mini Oyun</dt><dd class="font-display text-2xl font-extrabold text-gokmavi">5</dd></div>
+            <div class="stat"><dt class="text-xs text-slate-400">Rozet</dt><dd class="font-display text-2xl font-extrabold text-yesil">26</dd></div>
           </dl>
         </div>
 
@@ -121,6 +127,15 @@
             <span class="absolute bottom-0 right-2 text-4xl float-yavas" style="animation-delay:-4s">🦅</span>
           </div>
         </div>
+      </div>
+    </section>
+
+    <!-- ============ HARİTA ============ -->
+    <section id="harita" class="py-16 px-5">
+      <div class="max-w-4xl mx-auto text-center rounded-3xl p-10 border border-white/10 bg-gradient-to-br from-bozkurt/20 via-gece2 to-gokmavi/20 reveal">
+        <h2 class="baslik">🗺️ Türkler Nereye Yayıldı?</h2>
+        <p class="mt-4 text-slate-300">Altay'dan çıkan okları takip et, boyları tanı ve damgalarını topla.</p>
+        <a href="pages/harita.html" class="btn-ates mt-8 inline-block">Haritayı Aç</a>
       </div>
     </section>
 
@@ -160,6 +175,21 @@
               <div><h3>Kurtuluş Savaşı</h3><p>Mustafa Kemal'in gözünden Milli Mücadele.</p></div>
               <span class="etiket bg-ates/20 text-ates">Oyna</span>
             </a>
+            <a class="destan-kart" href="pages/hikaye.html?id=bogac-han" data-story="bogac-han" data-sonlar="4">
+              <span class="text-4xl">🐂</span>
+              <div><h3>Boğaç Han</h3><p>Dede Korkut'tan bir yiğitlik hikayesi.</p></div>
+              <span class="etiket bg-ates/20 text-ates">Oyna</span>
+            </a>
+            <a class="destan-kart" href="pages/hikaye.html?id=istanbul-fethi" data-story="istanbul-fethi" data-sonlar="4">
+              <span class="text-4xl">🏰</span>
+              <div><h3>İstanbul'un Fethi</h3><p>Genç bir çırağın gözünden 1453.</p></div>
+              <span class="etiket bg-ates/20 text-ates">Oyna</span>
+            </a>
+            <a class="destan-kart" href="pages/hikaye.html?id=canakkale" data-story="canakkale" data-sonlar="4">
+              <span class="text-4xl">📖</span>
+              <div><h3>Çanakkale Hikayesi</h3><p>Genç bir erin gözünden 1915.</p></div>
+              <span class="etiket bg-ates/20 text-ates">Oyna</span>
+            </a>
           </div>
 
           <!-- Mini hikaye oynatıcı (demo) -->
@@ -178,6 +208,24 @@
       </div>
     </section>
 
+    <!-- ============ İSTANBUL'UN FETHİ ============ -->
+    <section id="fetih" class="py-16 px-5">
+      <div class="max-w-4xl mx-auto text-center rounded-3xl p-10 border border-white/10 bg-gradient-to-br from-altin/20 via-gece2 to-bozkurt/20 reveal">
+        <h2 class="baslik">🏰 İstanbul'un Fethi</h2>
+        <p class="mt-4 text-slate-300">Rumeli Hisarı'ndan karadan yürüyen gemilere: 1453'ü adım adım keşfet.</p>
+        <a href="pages/istanbul.html" class="btn-ates mt-8 inline-block">Bölüme Git</a>
+      </div>
+    </section>
+
+    <!-- ============ ÇANAKKALE ============ -->
+    <section id="canakkale" class="py-16 px-5">
+      <div class="max-w-4xl mx-auto text-center rounded-3xl p-10 border border-white/10 bg-gradient-to-br from-gokmavi/20 via-gece2 to-ates/20 reveal">
+        <h2 class="baslik">⚓ Çanakkale 1915</h2>
+        <p class="mt-4 text-slate-300">Nusret'ten Conkbayırı'na önemli olayları tarih sırasıyla keşfet, sonra hikayede yerini al.</p>
+        <a href="pages/canakkale.html" class="btn-ates mt-8 inline-block">Bölüme Git</a>
+      </div>
+    </section>
+
     <!-- ============ OYUNLAR ============ -->
     <section id="oyunlar" class="py-24 px-5 bg-gradient-to-b from-transparent via-gece2/60 to-transparent">
       <div class="max-w-7xl mx-auto">
@@ -186,7 +234,7 @@
           <p class="mt-3 text-slate-400">Refleksini, stratejini ve bilgini sına. Puan topla, rozet kazan!</p>
         </header>
 
-        <div class="mt-14 grid md:grid-cols-3 gap-6">
+        <div class="mt-14 grid md:grid-cols-2 lg:grid-cols-3 gap-6">
           <article class="oyun-kart reveal" style="--renk:#ff6b35">
             <div class="oyun-ikon">🏹</div>
             <h3>Mete Han'ın Okçuları</h3>
@@ -204,6 +252,18 @@
             <h3>Destan Avı</h3>
             <p>Bilgi yarışması! Doğru bil, puan ve rozetleri topla.</p>
             <a href="pages/destan-avi.html" class="oyun-btn">Yarışmaya Katıl →</a>
+          </article>
+          <article class="oyun-kart reveal" style="--renk:#34d399">
+            <div class="oyun-ikon">⛵</div>
+            <h3>Gemiler Karadan</h3>
+            <p>Kızak yolunu döşe, gemiyi Haliç'e indir. Bulmaca oyunu.</p>
+            <a href="pages/gemiler.html" class="oyun-btn">Oyna →</a>
+          </article>
+          <article class="oyun-kart reveal" style="--renk:#a78bfa">
+            <div class="oyun-ikon">🌙</div>
+            <h3>Nusret'in Gecesi</h3>
+            <p>Projektörlerden kaçarak mayınları bırak. Dikkat ve planlama oyunu.</p>
+            <a href="pages/nusret.html" class="oyun-btn">Oyna →</a>
           </article>
         </div>
 
@@ -228,6 +288,15 @@
             <span class="rozet" data-rozet="oguz-ustasi">👑 Büyük Kağan</span>
             <span class="rozet" data-rozet="yaratilis-ustasi">🌌 Evrenin Bekçisi</span>
             <span class="rozet" data-rozet="cumhuriyet-kurucusu">⭐ Cumhuriyet Yolcusu</span>
+            <span class="rozet" data-rozet="bogac-yigidi">🐂 Boğaç Yiğidi</span>
+            <span class="rozet" data-rozet="korkut-bilgesi">🪕 Dede Korkut'un Dostu</span>
+            <span class="rozet" data-rozet="gece-nobetcisi">🌙 Gece Nöbetçisi</span>
+            <span class="rozet" data-rozet="kizak-ustasi">🪵 Kızak Ustası</span>
+            <span class="rozet" data-rozet="bozkir-gezgini">🧭 Bozkır Gezgini</span>
+            <span class="rozet" data-rozet="fetih-taniklari">🏰 Fetih Tanığı</span>
+            <span class="rozet" data-rozet="cag-ustasi">🗝️ Çağ Açan</span>
+            <span class="rozet" data-rozet="canakkale-taniklari">⚓ Çanakkale Tanığı</span>
+            <span class="rozet" data-rozet="canakkale-ustasi">🕯️ Vefa Nişanı</span>
           </div>
         </div>
       </div>
@@ -262,19 +331,19 @@
     <section id="atolye" class="py-24 px-5 bg-gradient-to-b from-transparent via-gece2/60 to-transparent">
       <div class="max-w-7xl mx-auto">
         <header class="text-center max-w-2xl mx-auto reveal">
-          <h2 class="baslik">🎨 Topluluk Atölyesi</h2>
-          <p class="mt-3 text-slate-400">Çizimlerini ve mini hikayelerini paylaş, diğer kahramanların eserlerini keşfet.</p>
+          <h2 class="baslik">🎨 Atölye</h2>
+          <p class="mt-3 text-slate-400">Destanını çiz, kendi mini hikayeni yaz ve eserlerini sakla.</p>
         </header>
 
         <div class="mt-14 grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
-          <figure class="galeri-kart reveal"><div class="galeri-gorsel from-ates/40 to-bozkurt/40">🏔️</div><figcaption>Demir Dağ <small>Elif, 11</small></figcaption></figure>
-          <figure class="galeri-kart reveal"><div class="galeri-gorsel from-gokmavi/40 to-yesil/40">🐺</div><figcaption>Gri Kurt <small>Kerem, 13</small></figcaption></figure>
-          <figure class="galeri-kart reveal"><div class="galeri-gorsel from-altin/40 to-ates/40">🦅</div><figcaption>Tuğrul Kuşu <small>Zeynep, 10</small></figcaption></figure>
-          <figure class="galeri-kart reveal"><div class="galeri-gorsel from-bozkurt/40 to-gokmavi/40">🏹</div><figcaption>Son Ok <small>Arda, 14</small></figcaption></figure>
+          <figure class="galeri-kart reveal"><div class="galeri-gorsel from-ates/40 to-bozkurt/40">🏔️</div><figcaption>Demir Dağ <small>Çizim fikri</small></figcaption></figure>
+          <figure class="galeri-kart reveal"><div class="galeri-gorsel from-gokmavi/40 to-yesil/40">🐺</div><figcaption>Gri Kurt <small>Çizim fikri</small></figcaption></figure>
+          <figure class="galeri-kart reveal"><div class="galeri-gorsel from-altin/40 to-ates/40">🦅</div><figcaption>Tuğrul Kuşu <small>Çizim fikri</small></figcaption></figure>
+          <figure class="galeri-kart reveal"><div class="galeri-gorsel from-bozkurt/40 to-gokmavi/40">🏹</div><figcaption>Son Ok <small>Çizim fikri</small></figcaption></figure>
         </div>
 
         <p class="mt-8 text-center text-xs text-slate-500 reveal">
-          * Paylaşımlar yayımlanmadan önce moderatör onayından geçer. Çocukların güvenliği için kişisel bilgi paylaşımı yoktur.
+          🔒 Eserlerin yalnızca bu cihazın tarayıcısında saklanır, hiçbir yere gönderilmez.
         </p>
         <div class="mt-6 text-center reveal"><a href="pages/atolye.html" class="btn-cerceve">Atölyeye Git</a></div>
       </div>

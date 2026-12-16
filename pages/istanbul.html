@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>İstanbul'un Fethi | Destanlar Diyarı</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = { theme: { extend: {
+      fontFamily: { display: ['Rubik', 'sans-serif'], body: ['Nunito', 'sans-serif'] },
+      colors: { gece: '#0b0d1a', altin: '#fbbf24', ates: '#ff6b35' } } } };
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Rubik:wght@500;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/style.css" />
+  <style>
+    .zaman { list-style: none; margin: 1.5rem auto; padding: 0; max-width: 44rem; display: grid; gap: .7rem; }
+    .zaman details { border-radius: 1rem; background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.12); padding: .8rem 1rem; }
+    .zaman details[open] { border-color: var(--altin); }
+    .zaman summary { cursor: pointer; font-family: 'Rubik', sans-serif; font-weight: 700; line-height: 1.4; }
+    .zaman time { color: var(--altin); display: block; font-size: .8rem; }
+    .oyun-govde .zaman p { margin-top: .6rem; color: #cbd5e1; line-height: 1.6; }
+    .dugmeler { display: flex; flex-wrap: wrap; gap: .7rem; justify-content: center; }
+    .oyun-govde .oyun-alt { margin: .4rem auto 1rem; }
+  </style>
+</head>
+<body class="oyun-govde bg-gece text-slate-200 font-body antialiased min-h-screen">
+  <header class="oyun-ust"><div class="oyun-ust-ic">
+    <a href="../index.html" class="oyun-logo">🐺 Destanlar Diyarı</a>
+    <span class="xp-rozet">⭐ <b id="xpSayac">0</b> XP</span>
+  </div></header>
+
+  <main class="oyun-sayfa">
+    <h1 class="oyun-baslik">🏰 İstanbul'un Fethi</h1>
+    <p class="oyun-alt">Önemli olayları sırayla keşfet: başlıklara dokun, ne olduğunu oku. Sonra hikayede yerini al.</p>
+    <div class="dugmeler">
+      <a class="btn-ates" href="hikaye.html?id=istanbul-fethi">📖 Hikayeyi Oyna</a>
+      <a class="btn-cerceve" href="gemiler.html">⛵ Gemiler Karadan</a>
+      <a class="btn-cerceve" href="destan-avi.html">🎯 Bilgini Sına</a>
+    </div>
+
+    <ol class="zaman">
+      <li><details><summary><time>1451</time>👑 II. Mehmed tahta çıkıyor</summary><p>19 yaşındaki II. Mehmed ikinci kez tahta çıktı ve İstanbul için hazırlıklara başladı.</p></details></li>
+      <li><details><summary><time>1452</time>🧱 Rumeli Hisarı</summary><p>Boğaz'ın en dar yerine, Anadolu Hisarı'nın karşısına yeni bir kale yapıldı.</p></details></li>
+      <li><details><summary><time>1453 kışı</time>💣 Büyük toplar</summary><p>Edirne'de dev toplar döküldü ve İstanbul önlerine taşındı. Ustalardan biri Urban'dı.</p></details></li>
+      <li><details><summary><time>6 Nisan 1453</time>⚔️ Kuşatma başlıyor</summary><p>Osmanlı ordusu şehri karadan, donanma denizden kuşattı.</p></details></li>
+      <li><details><summary><time>20 Nisan 1453</time>⛵ Deniz çarpışması</summary><p>Birkaç yardım gemisi Osmanlı donanmasını aşıp Haliç'e girdi.</p></details></li>
+      <li><details><summary><time>22 Nisan 1453</time>🌲 Gemiler karadan yürüyor</summary><p>Gemiler yağlı kızaklarla tepelerden aşırılıp Haliç'e indirildi; Haliç'teki zincir böylece aşıldı.</p></details></li>
+      <li><details><summary><time>29 Mayıs 1453</time>🚩 Fetih</summary><p>Son hücumla surlar aşıldı. II. Mehmed "Fatih" unvanıyla anıldı ve İstanbul başkent oldu.</p></details></li>
+    </ol>
+  </main>
+  <script src="../js/games/ortak.js"></script>
+  <script>DD.xpGoster();</script>
+</body>
+</html>

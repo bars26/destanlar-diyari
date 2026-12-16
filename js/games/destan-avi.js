@@ -7,12 +7,16 @@
   const { Cizim, Parcacik, clamp, lerp } = DD;
   const G = DESTANAVI;
   const cv = document.getElementById('oyunCanvas');
+  const alan = document.querySelector('.soru-alan');
   const ctx = DD.canvasKur(cv, W, H);
   const $ = (id) => document.getElementById(id);
   const el = { panel: $('oyunPanel'), kat: $('soruKat'), soru: $('soruMetin'), sec: $('secenekler'), acik: $('aciklama'),
     sonraki: $('sonrakiBtn'), joker: $('jokerBtn'), sure: $('sureBar'), sureYazi: $('sureYazi'), sayac: $('hudSoru'), dogru: $('hudDogru') };
 
-  const SURE = 20;
+  const ayar = () => G.SEVIYELER[s.seviye];
+  const sureSiniri = () => (s.sorular[s.sira].tip === 'sira' ? ayar().sureSira : ayar().sure);
+  let seviye = 'orta';
+  let secilen = [];                      // sıralama sorusunda seçilen şıklar
   const SONLAR = {
     kagan:     { emoji: '👑', baslik: 'Kağan! Destan Ağacı\'na Ulaştın', xp: 40, metin: 'Neredeyse hiç hata yapmadın. Gölge çok geride kaldı, Destan Ağacı seni ışıkla karşıladı.', rozetler: ['kagan', 'yigit-okcu', 'cirak-alp', 'destan-avcisi'] },
     yigit:     { emoji: '🏹', baslik: 'Yiğit Okçu', xp: 30, metin: 'Destan Ağacı\'na ulaştın ve gölgeyi geride bıraktın. Biraz daha öğrenirsen Kağan olabilirsin.', rozetler: ['yigit-okcu', 'cirak-alp', 'destan-avcisi'] },
@@ -23,14 +27,14 @@
   const ROZET_AD = { kagan: '🥇 Kağan', 'yigit-okcu': '🥈 Yiğit Okçu', 'cirak-alp': '🥉 Çırak Alp', 'destan-avcisi': '🎯 Destan Avcısı' };
 
   let kahraman = null; try { if (window.DDKahraman) kahraman = DDKahraman.yukle(); } catch (e) {}
-  let s, t = 0, kalan = SURE, kilit = false, sonda = false, durum = 'bekle';
+  let s, t = 0, kalan = 20, kilit = false, sonda = false, durum = 'bekle';
   let hero, golge, kurt, sarsinti = 0, zafer = 0;
 
   const heroX = () => 300 + s.dogru * 42;
   const golgeX = () => heroX() - s.aralik * 82;
 
   function yeniOyun() {
-    s = G.yeni(); kalan = SURE; kilit = false; sonda = false; durum = 'bekle'; zafer = 0; sarsinti = 0;
+    s = G.yeni(undefined, seviye); kalan = 20; kilit = false; sonda = false; durum = 'bekle'; zafer = 0; sarsinti = 0;
     hero = { x: heroX(), ziplama: 0, kos: true, yon: 1 };
     golge = { x: golgeX(), ofke: 0 };
     kurt = { x: heroX() - 70, ziplama: 0 };
@@ -42,27 +46,48 @@
     const q = s.sorular[s.sira];
     el.kat.textContent = q.kat; el.soru.textContent = q.soru; el.acik.textContent = ''; el.acik.className = 'acik-kutu';
     el.sonraki.classList.add('gizli'); el.sec.innerHTML = '';
+    secilen = [];
+    el.kat.textContent = q.kat + { secim: '', dy: ' · Doğru mu, yanlış mı?', sira: ' · Sırala: şıklara sırayla dokun' }[q.tip];
     q.sec.forEach((m, i) => {
-      const b = document.createElement('button'); b.className = 'secenek'; b.dataset.i = i;
-      b.innerHTML = '<b>' + 'ABCD'[i] + '</b> ' + m;
-      b.addEventListener('click', () => cevap(i));
+      const b = document.createElement('button'); b.className = 'secenek'; b.dataset.i = i; b.type = 'button';
+      const im = document.createElement('b');
+      im.textContent = q.tip === 'secim' ? 'ABCD'[i] : q.tip === 'dy' ? ['✔️', '✖️'][i] : '○';
+      b.append(im, ' ' + m);
+      b.addEventListener('click', () => (q.tip === 'sira' ? sirala(i) : cevap(i)));
       el.sec.appendChild(b);
     });
-    el.joker.disabled = !s.jokerVar;
-    kalan = SURE; kilit = false; durum = 'soru'; hud();
+    el.joker.disabled = !s.jokerVar || q.tip !== 'secim';
+    kalan = sureSiniri(); kilit = false; durum = 'soru'; hud();
+  }
+  // Seçili bir şıkka tekrar dokunmak, onu ve sonrakileri geri alır
+  function sirala(i) {
+    if (kilit) return;
+    const yer = secilen.indexOf(i);
+    if (yer >= 0) secilen.splice(yer); else secilen.push(i);
+    el.sec.querySelectorAll('button').forEach((b) => {
+      const n = secilen.indexOf(Number(b.dataset.i));
+      b.querySelector('b').textContent = n >= 0 ? (n + 1) + '.' : '○';
+      b.classList.toggle('secili', n >= 0);
+    });
+    if (secilen.length === s.sorular[s.sira].sec.length) cevap(secilen.slice());
   }
   function hud() { el.sayac.textContent = Math.min(s.sira + 1, G.SORU_SAYISI) + '/' + G.SORU_SAYISI; el.dogru.textContent = s.dogru; DD.xpGoster(); }
 
   function cevap(i) {
-    if (kilit) return; kilit = true; durum = 'cevap';
+    if (kilit || durum !== 'soru') return; kilit = true; durum = 'cevap';
     const r = G.cevapla(s, i); if (r.hata) return;
     const q = s.sorular[s.sira];
     el.sec.querySelectorAll('button').forEach((b) => {
       b.disabled = true; const bi = Number(b.dataset.i);
-      if (bi === r.dogruIdx) b.classList.add('dogru'); else if (bi === i) b.classList.add('yanlis');
+      if (q.tip === 'sira') {      // doğru sıra numaralarını göster
+        b.classList.remove('secili');
+        b.querySelector('b').textContent = (q.dogru.indexOf(bi) + 1) + '.';
+        b.classList.add(r.dogruMu ? 'dogru' : 'yanlis');
+      }
+      else if (bi === r.dogruIdx) b.classList.add('dogru'); else if (bi === i) b.classList.add('yanlis');
     });
     el.joker.disabled = true;
-    const baslik = r.dogruMu ? '✅ Doğru! ' : (i < 0 ? '⏰ Süre doldu! ' : '❌ Yanlış. ');
+    const baslik = r.dogruMu ? '✅ Doğru! ' : (i === -1 ? '⏰ Süre doldu! ' : '❌ Yanlış. ');
     el.acik.textContent = baslik + q.acik; el.acik.className = 'acik-kutu ' + (r.dogruMu ? 'dogru' : 'yanlis');
     if (r.dogruMu) {
       hero.ziplama = 1; kurt.ziplama = 1;
@@ -79,20 +104,23 @@
   el.joker.addEventListener('click', () => {
     const e = G.joker(s); if (!e) return;
     e.forEach((i) => { const b = el.sec.querySelector('[data-i="' + i + '"]'); if (b) { b.disabled = true; b.classList.add('elendi'); } });
-    el.joker.disabled = true; Parcacik.yaz(kurt.x, YER - 90, '🐺 İpucu!', '#7dd3fc');
+    el.joker.disabled = true;    // soru başına bir ipucu
+    Parcacik.yaz(kurt.x, YER - 90, '🐺 İpucu!', '#7dd3fc');
   });
 
   function sonGoster() {
     sonda = true; durum = 'son';
     const x = SONLAR[s.son], yeniler = [];
-    x.rozetler.forEach((r) => { if (DD.rozetVer(r)) yeniler.push(ROZET_AD[r]); });
+    // Kağan rozeti kolay seviyede verilmez
+    x.rozetler.filter((r) => !(s.seviye === 'kolay' && r === 'kagan')).forEach((r) => { if (DD.rozetVer(r)) yeniler.push(ROZET_AD[r]); });
     const puan = s.dogru * 10 + (s.son === 'yakalandi' ? 0 : s.aralik * 5);
-    const rk = DD.rekor('destan-avi', puan);
-    const xp = x.xp + s.dogru * 2; DD.xpEkle(xp);
+    const rk = DD.rekor(s.seviye === 'orta' ? 'destan-avi' : 'destan-avi-' + s.seviye, puan);
+    const xp = x.xp + s.dogru * 2 + (s.seviye === 'zor' && s.son !== 'yakalandi' ? 20 : 0); DD.xpEkle(xp);
     el.panel.classList.remove('gizli');
     el.panel.innerHTML = `
       <div class="son-emoji">${x.emoji}</div>
       <h2 class="panel-baslik">${x.baslik}</h2>
+      <p class="panel-ince">Seviye: ${ayar().ad}</p>
       <p class="panel-metin">${x.metin}</p>
       <div class="sonuc-izgara">
         <div><b>${s.dogru}</b><small>Doğru</small></div>
@@ -101,24 +129,33 @@
         <div><b>${rk.yeni ? puan : rk.eski}</b><small>${rk.yeni ? '🎉 Yeni rekor' : 'Rekor'}</small></div>
       </div>
       <p class="panel-xp">⭐ +${xp} XP${yeniler.map((m) => ' · 🏅 Yeni rozet: ' + m).join('')}</p>
-      <div class="panel-butonlar"><button class="btn-ates" id="tekrarBtn">↺ Tekrar Oyna</button><a class="btn-cerceve" href="oyunlar.html">🎮 Oyunlara Dön</a></div>`;
-    $('tekrarBtn').addEventListener('click', () => { el.panel.classList.add('gizli'); yeniOyun(); });
+      <div class="panel-butonlar"><button class="btn-ates" id="tekrarBtn">↺ Tekrar Oyna</button><button class="btn-cerceve" id="seviyeBtn" type="button">🎚️ Seviye Değiştir</button><a class="btn-cerceve" href="oyunlar.html">🎮 Oyunlara Dön</a></div>`;
+    $('tekrarBtn').addEventListener('click', baslat);
+    $('seviyeBtn').addEventListener('click', () => { yeniOyun(); durum = 'bekle'; girisPanel(); });
     hud();
   }
 
+  function baslat() {
+    el.panel.classList.add('gizli'); alan.classList.remove('gizli'); yeniOyun();
+  }
   function girisPanel() {
-    el.panel.classList.remove('gizli');
+    el.panel.classList.remove('gizli'); alan.classList.add('gizli');
     el.panel.innerHTML = `
       <h2 class="panel-baslik">🎯 Destan Avı</h2>
-      <p class="panel-metin">Erlik'in gölgesi peşinde! Doğru cevap verdikçe kahramanın ve Bozkurt Destan Ağacı'na koşar, yanlış cevap gölgeyi yaklaştırır.</p>
+      <p class="panel-metin">Erlik'in gölgesi peşinde! Seviyeni seç:</p>
+      <div class="panel-butonlar">
+        <button class="btn-ates" type="button" data-seviye="kolay">🌱 Kolay</button>
+        <button class="btn-ates" type="button" data-seviye="orta">🏹 Orta</button>
+        <button class="btn-ates" type="button" data-seviye="zor">🔥 Zor</button>
+      </div>
       <ul class="panel-liste">
-        <li>❓ 10 soru, her soru için 20 saniye</li>
-        <li>✅ Doğru cevap: kahraman ileri koşar</li>
-        <li>❌ Yanlış cevap veya süre dolması: gölge yaklaşır, yetişirse oyun biter</li>
-        <li>🐺 Bozkurt ipucu: oyun boyunca bir kez iki yanlış şıkkı eler</li>
-      </ul>
-      <div class="panel-butonlar"><button class="btn-ates" id="baslaBtn">🎯 Ava Başla</button></div>`;
-    $('baslaBtn').addEventListener('click', () => { el.panel.classList.add('gizli'); durum = 'soru'; kalan = SURE; });
+        <li>🌱 Kolay: 30 saniye, sıralama yok, 2 ipucu</li>
+        <li>🏹 Orta: 20 saniye, her tür soru, 1 ipucu</li>
+        <li>🔥 Zor: 15 saniye, daha çok sıralama, gölge yakın</li>
+        <li>✅ Doğru cevap kahramanı koşturur, ❌ yanlış cevap gölgeyi yaklaştırır</li>
+      </ul>`;
+    el.panel.querySelectorAll('[data-seviye]').forEach((b) =>
+      b.addEventListener('click', () => { seviye = b.dataset.seviye; baslat(); }));
   }
 
   /* ---------- Güncelle ---------- */
@@ -128,7 +165,7 @@
       kalan -= dt;
       if (kalan <= 0) { kalan = 0; cevap(-1); }
     }
-    el.sure.style.width = (kalan / SURE * 100) + '%';
+    el.sure.style.width = (kalan / sureSiniri() * 100) + '%';
     el.sure.style.background = kalan < 6 ? '#ef4444' : '#fbbf24';
     el.sureYazi.textContent = Math.ceil(kalan);
     const hz = Math.min(1, dt * 2.2);
